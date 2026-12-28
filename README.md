@@ -1,5 +1,22 @@
 # 미션 3-1: 클라우드에 내 작업 공간 만들고 AI 붙여 보기
 
+## 1단계 : AWS CLI 설치
+
+### []설치하기
+
+Windows PowerShell
+msiexec.exe /i https://awscli.amazonaws.com/AWSCLIV2.msi
+<img width="390" height="302" alt="image" src="https://github.com/user-attachments/assets/f86a7cbb-8fb4-4fb7-a5de-b5d90f51a94e" />
+
+### []재부팅
+PS C:\Users\사용자명> aws --version
+<img width="845" height="106" alt="image" src="https://github.com/user-attachments/assets/da6660b0-8da2-4763-a968-ad79c60f3012" />
+
+### []확인하기
+터미널을 새로 열고 aws --version을 실행합니다. aws-cli/2.로 시작하면 됩니다.
+
+
+
 AWS 서울 리전(ap-northeast-2)에서 EC2 한 대를 만들고, 웹 서버 응답과 AI API 호출을 확인한 뒤 정리한 기록이다.
 
 | 문서 | 내용 |
