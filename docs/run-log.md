@@ -105,7 +105,27 @@ $ aws sts get-caller-identity
 ### 접속 전 키 파일 권한
 
 ```console
-[ls -l 또는 icacls 명령과 출력 원문 붙여넣기]
+[
+1) 파일 위치 정하기
+PS C:\Users\사용자ID> $key = "$HOME\.ssh\mission3-1-key.pem"
+2) 상위 폴더에서 물려받은 권한 없애기
+PS C:\Users\사용자ID> icacls $key /inheritance:r
+처리된 파일: C:\Users\사용자ID\.ssh\mission3-1-key.pem
+1 파일을 처리했으며 0 파일은 처리하지 못했습니다.
+3) 나에게 읽기 권한만 주기
+PS C:\Users\사용자ID> icacls $key /grant:r "$(whoami):(R)"
+처리된 파일: C:\Users\사용자ID\.ssh\mission3-1-key.pem
+1 파일을 처리했으며 0 파일은 처리하지 못했습니다.
+4) 나머지 둘 제거하기
+PS C:\Users\사용자ID> icacls $key /remove "*S-1-5-18" "*S-1-5-32-544"
+처리된 파일: C:\Users\사용자ID\.ssh\mission3-1-key.pem
+1 파일을 처리했으며 0 파일은 처리하지 못했습니다.
+5) 확인하기
+PS C:\Users\사용자ID> icacls $key
+C:\Users\사용자ID\.ssh\mission3-1-key.pem 소속\사용자ID:(R)
+
+1 파일을 처리했으며 0 파일은 처리하지 못했습니다.
+]
 ```
 
 ### 보안 그룹의 SSH 22/tcp 허용 출처
