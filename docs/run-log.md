@@ -33,12 +33,24 @@ MFA 확인앱은 Google Authenticator 무료앱입니다. Google OTP라는 이�
 
 ## 1. 실습용 IAM 사용자 접근
 
-- IAM 사용자 이름: [채우기]
-- 연결한 정책: AmazonEC2FullAccess, AWSCloudShellFullAccess, AWSCloudTrail_ReadOnlyAccess [실제와 다르면 고치기]
+- 계정 번호: 숫자12자
+- IAM 사용자 이름: [mission-user]
+- 사용자 ARN: arn:aws:iam::숫자12자:user/mission-user
+- 연결한 정책: AmazonEC2FullAccess, AWSCloudShellFullAccess, AWSCloudTrail_ReadOnlyAccess
+- 이 정책만 연결한 이유
+| 정책 | 할 수 있는 일 |
+| --- | --- |
+| AmazonEC2FullAccess | 서버, 키페어, 보안 그룹, 볼륨 관리 |
+| AWSCloudShellFullAccess | CloudShell 사용 |
+| AWSCloudTrail_ReadOnlyAccess | 작업 기록 조회 |
 
 ```console
 $ aws sts get-caller-identity
-[출력 원문 붙여넣기]
+[{
+    "UserId": "AIDAVX2P425WL5GR5RUGN",
+    "Account": "숫자12자리",
+    "Arn": "arn:aws:iam::숫자12자리:user/mission-user"
+}]
 ```
 
 ## 2. 인스턴스 생성과 키 접속
