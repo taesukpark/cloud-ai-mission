@@ -50,10 +50,11 @@ $ aws sts get-caller-identity
 | 연결한 정책 | 할 수 있는 일 |
 | --- | --- |
 | AmazonEC2FullAccess | 서버, 키페어, 보안 그룹, 볼륨 관리 |
-| AWSCloudShellFullAccess | CloudShell 사용 |
+| AWSCloudShellFullAccess | 브라우저 안의 터미널 CloudShell 사용 |
 | AWSCloudTrail_ReadOnlyAccess | 작업 기록 조회 |
 
 - 이 정책만 연결한 이유: 이번 실습에 필요한 것은 서버 관리, CloudShell 사용, 작업 기록 조회뿐이었다. 모든 권한을 줬다면 암호가 새어 나갔을 때 다른 사람이 새 관리자를 만들거나 다른 서비스의 자원까지 지울 수 있다. 필요한 권한만 주면 내가 실수하거나 사고가 나도 피해가 줄어든다. 실제로 `mission-user`로는 요금 화면을 볼 수 없어서, 요금은 루트로 따로 확인했다.
+- 실습에 필요한 서버 관리, CloudShell 사용, 작업 기록 조회 권한만 연결했다. 모든 권한을 줬다면 암호가 새어 나갔을 때 다른 사람이 새 관리자를 만들거나, 내가 실수로 관계없는 자원을 지울 수 있다. 이 정책으로도 비싼 서버를 켤 수는 있어 위험이 아주 없지는 않지만, 권한을 줄이면 사고가 나도 피해가 작아진다.
 
 ## 2. 인스턴스 생성과 키 접속
 
