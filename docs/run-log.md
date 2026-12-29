@@ -7,6 +7,9 @@
 ~ $ echo $AWS_REGION
 ap-northeast-2
 ```
+<img width="790" height="320" alt="image" src="https://github.com/user-attachments/assets/6350feed-cd11-4d70-88d4-e7317d12eb7c" />
+
+
 - 계정 요금 플랜: [무료 / 유료]
 - 예상 비용: [채우기]
 - 시각 표기: [UTC / KST]
