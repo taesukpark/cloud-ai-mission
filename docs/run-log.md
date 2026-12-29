@@ -24,8 +24,8 @@ ap-northeast-2
 - 키 보관: 비밀번호 개인적으로 기록해 둠
 - 요금 등급: Free (무료, 결제 수단 등록 안 함)
 - 데이터 사용 정책: 무료 등급에서 입력한 내용은 Google 제품 개선에 쓰인다. (확인 날짜: 2026-12-30)
-- 나의 판단: (이 사실을 보고 무엇을 입력하지 않기로 했는지, 본인의 말로 한 문장)
-- 확인한 곳: [https://aistudio.google.com/docs/pricing](https://aistudio.google.com/docs/pricing)
+- 나의 판단: (무료 등급에서 보낸 질문은 다른 사람이 볼 수도 있으므로, 보안 정보나 개인정보가 포함된 질문은 입력하지 않기로 했습니다.)
+- 확인한 곳: (https://aistudio.google.com/docs/pricing)
 ```
 - 시각 표기: [UTC / KSTUTC (한국 시간은 UTC + 9시간)]
 ```
