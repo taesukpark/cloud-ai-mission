@@ -228,9 +228,9 @@ aws-cli/2.44.9 Python/3.14.11 Windows/11 exe/AMD64
 
 | 붙일 정책 | 할 수 있는 일 | 이 정책을 지우면 |
 | --- | --- |
-| `AmazonEC2FullAccess` | 서버, 디스크, 키페어, 보안 그룹을 만들고, 보고, 지우기 | 서버를 만들 수 없음 |
-| `AWSCloudShellFullAccess` | 브라우저 안의 터미널(CloudShell) 열고 쓰기 | CloudShell이 열리지 않음 |
-| `AWSCloudTrail_ReadOnlyAccess` | 누가 언제 무엇을 했는지 생성/종료 기록 확인 | 작업 기록을 볼 수 없음 |
+| `AmazonEC2FullAccess` | 서버, 디스크, 키페어, 보안 그룹을 만들고, 보고, 지우기 |
+| `AWSCloudShellFullAccess` | 브라우저 안의 터미널(CloudShell) 열고 쓰기 |
+| `AWSCloudTrail_ReadOnlyAccess` | 누가 언제 무엇을 했는지 생성/종료 기록 확인 |
 
 **ARN**은 AWS의 사용자나 자원을 가리키는 전체 이름입니다. 누구인지는 알려 주지만 어떤 권한이 있는지는 알려 주지 않습니다.
 
