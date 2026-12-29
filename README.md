@@ -23,6 +23,8 @@ PS C:\Users\사용자명> aws --version
 ### - 재부팅후 AWS CLI 설치 확인하기      
 ```
 터미널을 새로 열고 aws --version을 실행합니다. aws-cli/2.로 시작하면 됩니다.
+PS C:\Users\사용자명> aws --version
+aws-cli/2.44.9 Python/3.14.11 Windows/11 exe/AMD64
 ```
 
 
