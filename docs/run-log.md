@@ -27,7 +27,8 @@ $ aws iam get-account-summary --query 'SummaryMap.AccountMFAEnabled'
 (참고 : 0: 이 계정에는 아직 없습니다.)
 ```
 MFA 확인앱은 Google Authenticator 무료앱입니다. Google OTP라는 이름으로 보일 수 있습니다.
-휴대폰에서 Authenticator나 OTP로 검색해 보세요. 앱을 열었을 때 Amazon Web Services 또는 AWS 계정이 적힌 항목과 30초마다 바뀌는 6자리 숫자가 다중인증 번호입니다.
+휴대폰에서 Authenticator나 OTP로 검색해 보세요. 
+앱을 열었을 때 Amazon Web Services 또는 AWS 계정이 적힌 항목과 30초마다 바뀌는 6자리 숫자가 다중인증 번호입니다.
 ```
 
 ## 1. 실습용 IAM 사용자 접근
