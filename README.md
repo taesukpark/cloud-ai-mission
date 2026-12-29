@@ -123,7 +123,7 @@ sudo installer -pkg AWSCLIV2.pkg -target /
 
 ### 실행 기록: Windows에 설치한 과정
 
-**1. 설치하기**
+**1) 설치하기**
 
 ```
 PS C:\Users\사용자명> msiexec.exe /i https://awscli.amazonaws.com/AWSCLIV2.msi
@@ -133,7 +133,7 @@ PS C:\Users\사용자명> msiexec.exe /i https://awscli.amazonaws.com/AWSCLIV2.m
 
 <img width="390" alt="AWS CLI 설치 화면 2" src="https://github.com/user-attachments/assets/f86a7cbb-8fb4-4fb7-a5de-b5d90f51a94e" />
 
-**2. 재부팅 전 버전 확인**
+**2) 재부팅 전 버전 확인**
 
 ```
 PS C:\Users\사용자명> aws --version
@@ -141,7 +141,7 @@ PS C:\Users\사용자명> aws --version
 
 <img width="845" alt="재부팅 전 버전 확인 화면" src="https://github.com/user-attachments/assets/da6660b0-8da2-4763-a968-ad79c60f3012" />
 
-**3. 재부팅 후 버전 확인**
+**3) 재부팅 후 버전 확인**
 
 ```
 PS C:\Users\사용자명> aws --version
