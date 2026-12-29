@@ -256,6 +256,116 @@ ubuntu@ip-172-31-...:~$ curl -s -i http://localhost/
 - 서버 안에서 확인한 이유: (본인의 말로 한 문장)
 - 서버 안에서 확인한 이유는 이 질문에 답하면 됩니다. "80번 포트를 밖에 열지 않고도 확인할 수 있는 방법은 무엇이었나?"
 ```
+## AI API 호출
+
+서버 안에서 Google Gemini API를 한 번 호출하고 응답을 받았다.
+
+### 환경변수 설정 (키 값은 기록하지 않음)
+
+```console
+ubuntu@ip-172-31-36-84:~$ read -rs GEMINI_API_KEY
+ubuntu@ip-172-31-36-84:~$ export GEMINI_API_KEY
+```
+
+### 호출 코드 (`call_ai.py`)
+
+키는 코드에 쓰지 않고 환경변수 `GEMINI_API_KEY`에서 읽는다.
+
+```python
+import json
+import os
+import urllib.error
+import urllib.request
+
+key = os.environ["GEMINI_API_KEY"]
+url = ("https://generativelanguage.googleapis.com/v1beta/"
+       "models/gemini-3.8-flash:generateContent")
+prompt = "클라우드를 한 문장으로 설명해 줘."
+body = {"contents": [{"parts": [{"text": prompt}]}]}
+
+request = urllib.request.Request(
+    url,
+    data=json.dumps(body).encode("utf-8"),
+    headers={
+        "Content-Type": "application/json",
+        "x-goog-api-key": key,
+        "User-Agent": "mission3-1/1.0",
+    },
+)
+
+print("요청:", json.dumps(body, ensure_ascii=False))
+try:
+    with urllib.request.urlopen(request, timeout=180) as response:
+        print("상태 코드:", response.status)
+        print(response.read().decode("utf-8"))
+except urllib.error.HTTPError as error:
+    print("상태 코드:", error.code)
+    print(error.read().decode("utf-8"))
+```
+
+### 요청과 응답 원문
+
+```console
+ubuntu@ip-172-31-36-84:~$ python3 ~/call_ai.py
+요청: {"contents": [{"parts": [{"text": "클라우드를 한 문장으로 설명해 줘."}]}]}
+상태 코드: 200
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "**클라우드는 인터넷을 통해 데이터 저장, 프로그램 실행 등의 컴퓨팅 자원을 물리적 제약 없이 언제 어디서나 필요한 만큼 빌려 쓰는 기술입니다.**",
+            "thoughtSignature": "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"
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 12,
+    "candidatesTokenCount": 34,
+    "totalTokenCount": 642,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12
+      }
+    ],
+    "thoughtsTokenCount": 596,
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.8-flash",
+  "responseId": "txQ0a9K5NIyY0-kPi_fngAs"
+}
+```
+
+| 항목 | 값 |
+| --- | --- |
+| 상태 코드 | 200 |
+| 모델 이름 (`modelVersion`) | gemini-3.8-flash |
+| 질문 토큰 (`promptTokenCount`) | 12 |
+| 답변 토큰 (`candidatesTokenCount`) | 34 |
+| 생각 토큰 (`thoughtsTokenCount`) | 596 |
+| 전체 토큰 (`totalTokenCount`) | 642 |
+
+### 남은 키 검사
+
+키가 홈 폴더의 파일이나 명령 기록에 남았는지 검사했다.
+
+```console
+ubuntu@ip-172-31-36-84:~$ history -a
+ubuntu@ip-172-31-36-84:~$ grep -rlF -- "${GEMINI_API_KEY:?}" ~ || echo "남은 키 없음"
+남은 키 없음
+```
+
+### 키 관리 방법
+
+- 이 방법을 고른 이유: (read -rs로 입력하면 키가 화면에 보이지 않고 명령 기록에도 남지 않는다. 코드에는 변수 이름만 있어서 GitHub에 올려도 키가 노출되지 않는다. 잠깐 쓰고 지울 서버라서, 접속을 끊으면 사라지는 방법이 알맞다고 생각했다.)
+- 키가 저장될 수 있는 곳: (지금 방법에서는 서버의 메모리에만 있고, 접속을 끊으면 사라진다. 하지만 export 이름="키"로 입력하면 ~/.bash_history에, ~/.bashrc나 .env 파일에 적으면 디스크에 남는다. 코드에 직접 쓰면 GitHub의 이전 커밋에도 남는다. 내 컴퓨터에는 키를 적어 둔 메모장 파일이 있어서 과제가 끝나면 지울 것이다.)
 
 ## 4. AI API 호출과 키 관리
 
