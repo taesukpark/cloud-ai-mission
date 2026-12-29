@@ -198,13 +198,63 @@ Last login: Tue Dec 29 19:13:36 2026 from xxx.xx.xxx.xxx(내 컴퓨터의 공인
 실행 명령어:
 
 ```console
-[설치, 실행, 페이지 작성 명령 붙여넣기]
+ubuntu@ip-172-31-36-84:~$ sudo apt update
+(목록 다운로드 출력 생략)
+Fetched 32.8 MB in 4s (8036 kB/s)
+ubuntu@ip-172-31-36-84:~$ sudo apt install -y nginx
+(설치 출력 생략)
+Setting up nginx (1.28.3-2ubuntu1.16) ...
+ubuntu@ip-172-31-36-84:~$ sudo systemctl enable --now nginx
+Synchronizing state of nginx.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable nginx
+ubuntu@ip-172-31-36-84:~$ echo '<h1>mission3-1</h1>' | sudo tee /var/www/html/index.html
+<h1>mission3-1</h1>
 ```
 
 HTTP 응답 (상태줄과 Server 줄 포함):
 
 ```console
-[curl 명령과 출력 원문 붙여넣기]
+ubuntu@ip-172-31-36-84:~$ curl -s -i http://localhost/
+HTTP/1.1 200 OK
+Server: nginx/1.28.3 (Ubuntu)
+Date: Tue, 29 Dec 2026 19:52:28 GMT
+Content-Type: text/html
+Content-Length: 20
+Last-Modified: Tue, 29 Dec 2026 19:51:47 GMT
+Connection: keep-alive
+ETag: "6b340f53-14"
+Accept-Ranges: bytes
+
+<h1>mission3-1</h1>
+```
+
+- 서버 안에서 확인한 이유:
+
+
+## 웹 서버 응답 확인
+
+Nginx를 설치하고 페이지를 만든 뒤, 서버 안에서 HTTP 200 응답을 확인했다.
+
+실행한 명령:
+
+```bash
+sudo apt update
+sudo apt install -y nginx
+sudo systemctl enable --now nginx
+echo '<h1>mission3-1</h1>' | sudo tee /var/www/html/index.html
+```
+
+응답 확인:
+
+```
+ubuntu@ip-172-31-...:~$ curl -s -i http://localhost/
+(실제 출력 전체를 붙여 넣기)
+```
+
+- 상태줄: `HTTP/1.1 200 OK`
+- Server 줄: `Server: nginx/...`
+- 서버 안에서 확인한 이유: (본인의 말로 한 문장)
+- 서버 안에서 확인한 이유는 이 질문에 답하면 됩니다. "80번 포트를 밖에 열지 않고도 확인할 수 있는 방법은 무엇이었나?"
 ```
 
 ## 4. AI API 호출과 키 관리
