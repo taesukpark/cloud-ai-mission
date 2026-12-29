@@ -13,6 +13,20 @@ ap-northeast-2
 - 계정 요금 플랜: [무료 / 유료]
 - 예상 비용: 3시간 사용 시 약 0.054달러 + 볼륨 요금
 - 예산 알림: `mission3-1-budget`, 월 5달러, 이메일 알림 (설정 날짜: 2026-12-30)
+
+## AI API 준비
+```
+- 서비스: Google Gemini API
+- 발급한 곳: Google AI Studio
+- 키 이름: mission3-1
+- 발급 날짜: 2026-12-30
+- 결제 수단 등록: 안 함
+- 키 보관: 비밀번호 개인적으로 기록해 둠
+- 요금 등급: Free (무료, 결제 수단 등록 안 함)
+- 데이터 사용 정책: 무료 등급에서 입력한 내용은 Google 제품 개선에 쓰인다. (확인 날짜: 2026-12-30)
+- 나의 판단: (이 사실을 보고 무엇을 입력하지 않기로 했는지, 본인의 말로 한 문장)
+- 확인한 곳: [https://aistudio.google.com/docs/pricing](https://aistudio.google.com/docs/pricing)
+```
 - 시각 표기: [UTC / KSTUTC (한국 시간은 UTC + 9시간)]
 ```
 ~ $ date -u
