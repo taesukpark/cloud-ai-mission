@@ -1,6 +1,6 @@
 # 클라우드 인스턴스 및 AI API 실행 기록
 
-- 실습 날짜: [2026-12-29 (계정 준비: 2026-12-26 ~ 12-29)]
+- 실습 날짜: [2026-12-30 (계정 준비: 2026-12-26 ~ 12-27)]
 - 리전: 서울 (ap-northeast-2)
 
 ```
@@ -13,6 +13,22 @@ ap-northeast-2
 - 계정 요금 플랜: [무료 / 유료]
 - 예상 비용: [채우기]
 - 시각 표기: [UTC / KST]
+
+## 루트 사용자 MFA 확인
+
+계정 가입 시 인증 앱으로 MFA를 설정했고, 루트 사용자로 CloudShell에서 확인했다. (확인 날짜: 2026-12-29)
+
+```
+$ aws iam get-account-summary --query 'SummaryMap.AccountMFAEnabled'
+1
+```
+
+`1`은 루트 사용자의 MFA가 켜져 있다는 뜻이다.
+(참고 : 0: 이 계정에는 아직 없습니다.)
+```
+MFA 확인앱은 Google Authenticator 무료앱입니다. Google OTP라는 이름으로 보일 수 있습니다.
+휴대폰에서 Authenticator나 OTP로 검색해 보세요. 앱을 열었을 때 Amazon Web Services 또는 AWS 계정이 적힌 항목과 30초마다 바뀌는 6자리 숫자가 다중인증 번호입니다.
+```
 
 ## 1. 실습용 IAM 사용자 접근
 
