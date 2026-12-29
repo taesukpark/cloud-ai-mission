@@ -87,6 +87,21 @@ $ aws sts get-caller-identity
 | 키페어 생성 시각 | [채우기] |
 | 키 파일 보관 위치 | [경로만. 파일은 저장소에 넣지 않음] |
 
+## 인스턴스 정보
+
+서울 리전에 EC2 인스턴스 1대를 만들고 CloudShell에서 조회했다. 시각은 UTC이다.
+
+```
+(명령과 출력 표 전체를 붙여 넣기)
+```
+
+- 인스턴스 ID: i-...
+- 생성 시각(UTC): (Launch 값)
+- 공인 IPv4: (PublicIP 값)
+- 사설 IP: (PrivateIP 값)
+- 유형과 운영체제: t3.micro, Ubuntu Server LTS
+- 볼륨: 8GiB
+
 ### 접속 전 키 파일 권한
 
 ```console
