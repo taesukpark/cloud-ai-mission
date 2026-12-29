@@ -1,55 +1,108 @@
 # 클라우드 자원 점검 및 정리 체크리스트
 
 - 리전: 서울 (ap-northeast-2)
-- 정리한 날짜: [채우기]
-- 시각 표기: [UTC / KST]
+- 정리한 날짜: 2026-12-30 (한국 시간)
+- 시각 표기: UTC (한국 시간은 UTC + 9시간)
 
 ## 1. 자원 목록
 
 | 자원 | 식별자 | 생성 시각 | 과금 시작 시점 | 정리 후 조회 결과 |
 | --- | --- | --- | --- | --- |
-| EC2 인스턴스 | [i-00212b05ffd9540fa] | 2026-12-29T17:46:05+00:00 | [직접 조사] | [상태 표시:running] |
-| 키페어 | [key-... / 이름] | [채우기] | [직접 조사] | [목록 개수 표시] |
-| EBS 볼륨 | [vol-...] | [채우기] | [직접 조사] | [목록 개수 표시] |
-| 보안 그룹 | [sg-... / 이름] | [출력에 없으면 해당없음] | [직접 조사] | [목록에 지운 이름이 없는지] |
-| 공인 IPv4 주소 | [주소. 보너스를 했으면 다시 켠 뒤의 값] | 해당없음 | [직접 조사] | [인스턴스 종료 상태로 대신 기록] |
+| EC2 인스턴스 | i-0728fb6b829299b75 | 2026-12-29T19:01:59+00:00 | 실행 중(running)이 된 때 | 종료됨 (`terminated`) |
+| 키페어 | key-05a91cdbc1913de2a / mission3-1-key | 2026-12-29T18:49:40+00:00 | 해당없음 (요금 없음) | 목록 개수 0 |
+| EBS 볼륨 | vol-01c1cbbaed44c929c | 2026-12-29T19:02:00+00:00 | 볼륨이 만들어진 때 | 목록 개수 0 |
+| 보안 그룹 | sg-0444b0f6af13e65ce / mission3-1-web | 해당없음 | 해당없음 (요금 없음) | 목록에 `mission3-1-web`이 없음 (`default`만 남음) |
+| 공인 IPv4 주소 | 54.117.132.106 | 해당없음 | 주소를 할당받은 때 | 인스턴스가 종료됨 (`terminated`) |
 
-<!-- 추가로 만든 자원이 있으면 행을 더한다. -->
+- 공인 IPv4는 보너스 과제에서 중지 후 다시 시작한 뒤의 값이다. 처음 주소는 [run-log.md](run-log.md)에 있다.
+- 추가 기록: 처음 만든 인스턴스 `i-00212b05ffd9540fa`(생성 시각 2026-12-29T17:46:05+00:00)는 키 파일을 찾지 못해 종료했다. 이때 쓰던 키페어도 삭제하고 새로 만들었다.
+
+다시 시작한 뒤의 공인 IPv4:
+
+```console
+~ $ aws ec2 describe-instances --no-cli-pager --region ap-northeast-2 --output table --query Reservations[].Instances[].[InstanceId,State.Name,LaunchTime,PublicIpAddress,PrivateIpAddress]
+---------------------------------------------------------------------------------------------------
+|                                        DescribeInstances                                        |
++---------------------+----------+-----------------------------+-----------------+----------------+
+|  i-0728fb6b829299b75|  running |  2026-12-29T21:21:59+00:00  |  54.117.132.106 |  172.31.36.84  |
++---------------------+----------+-----------------------------+-----------------+----------------+
+```
 
 ## 2. 정리 순서
 
-- [ ] 인스턴스 종료(terminate)
-- [ ] 인스턴스 상태가 종료됨(terminated)인지 확인
-- [ ] EBS 볼륨이 함께 삭제됐는지 확인
-- [ ] 보안 그룹 삭제
-- [ ] AWS에 등록된 키페어 삭제
-- [ ] 내 컴퓨터의 키 파일 삭제
+- [x] 인스턴스 종료(terminate)
+- [x] 인스턴스 상태가 종료됨(terminated)인지 확인
+- [x] EBS 볼륨이 함께 삭제됐는지 확인
+- [x] 보안 그룹 삭제
+- [x] AWS에 등록된 키페어 삭제
+- [x] 내 컴퓨터의 키 파일 삭제
 
 ## 3. 정리 후 다시 조회한 결과
 
 ```console
-[재조회 명령과 출력 원문 붙여넣기]
+~ $ aws ec2 describe-instances --no-cli-pager --region ap-northeast-2 --output table --query Reservations[].Instances[].[InstanceId,State.Name]
+---------------------------------------
+|          DescribeInstances          |
++----------------------+--------------+
+|  i-0728fb6b829299b75 |  terminated  |
++----------------------+--------------+
+~ $ aws ec2 describe-volumes --no-cli-pager --region ap-northeast-2 --query 'length(Volumes)'
+0
+~ $ aws ec2 describe-key-pairs --no-cli-pager --region ap-northeast-2 --query 'length(KeyPairs)'
+0
+~ $ aws ec2 describe-security-groups --no-cli-pager --region ap-northeast-2 --output text --query SecurityGroups[].GroupName
+default
+```
+
+남아 있는 `default`는 계정에 처음부터 있던 기본 보안 그룹이다.
+
+내 컴퓨터의 키 파일:
+
+```console
+PS C:\Users\사용자명> Test-Path $HOME\.ssh\mission3-1-key.pem
+False
 ```
 
 ## 4. CloudTrail 이벤트
 
 | 이벤트 | 시각 | 사용자 | 인스턴스 ID |
 | --- | --- | --- | --- |
-| RunInstances | [채우기] | [채우기] | [i-...] |
-| TerminateInstances | [채우기] | [채우기] | [i-...] |
+| RunInstances (생성) | 2026-12-29T19:01:59+00:00 | mission-user | i-0728fb6b829299b75 |
+| TerminateInstances (종료) | 2026-12-29T21:27:18+00:00 | mission-user | i-0728fb6b829299b75 |
 
 ```console
-[lookup-events 명령과 출력 원문 붙여넣기]
+~ $ aws cloudtrail lookup-events --no-cli-pager --region ap-northeast-2 --output table --lookup-attributes AttributeKey=ResourceName,AttributeValue=i-0728fb6b829299b75 --query Events[].[EventName,EventTime,Username]
+---------------------------------------------------------------------
+|                           LookupEvents                            |
++---------------------+-----------------------------+---------------+
+|  TerminateInstances |  2026-12-29T21:27:18+00:00  |  mission-user |
+|  StartInstances     |  2026-12-29T21:21:59+00:00  |  mission-user |
+|  StopInstances      |  2026-12-29T21:17:11+00:00  |  mission-user |
+|  RunInstances       |  2026-12-29T19:01:59+00:00  |  mission-user |
++---------------------+-----------------------------+---------------+
 ```
+
+`StopInstances`와 `StartInstances`는 보너스 과제에서 껐다가 다시 켠 기록이다.
 
 ## 5. 비용
 
 | 자원 | 비용 발생 여부 | 이유 (자신의 말로) | 확인한 공식 페이지 |
 | --- | --- | --- | --- |
-| EC2 인스턴스 | [ ] | [ ] | [ ] |
-| 키페어 | [ ] | [ ] | [ ] |
-| EBS 볼륨 | [ ] | [ ] | [ ] |
-| 보안 그룹 | [ ] | [ ] | [ ] |
-| 공인 IPv4 주소 | [ ] | [ ] | [ ] |
+| EC2 인스턴스 | 발생 | 서버가 실행 중인 시간만큼 나온다. 보너스에서 중지했던 동안에는 나오지 않고, 종료하면서 끝났다. | https://aws.amazon.com/ec2/pricing/on-demand/ |
+| 키페어 | 없음 | 접속할 사람을 확인하는 열쇠일 뿐, 서버나 저장 공간을 빌리는 것이 아니다. | 요금표에 항목 없음 |
+| EBS 볼륨 | 발생 | 8GiB 공간을 빌린 기간만큼 나온다. 서버를 중지해도 계속 나오고, 볼륨이 삭제되어야 끝난다. | https://aws.amazon.com/ebs/pricing/ |
+| 보안 그룹 | 없음 | 접속을 허용하는 규칙이라 만들어 두어도 요금이 없다. | 요금표에 항목 없음 |
+| 공인 IPv4 주소 | 발생 | 주소를 받은 때부터 반납할 때까지 시간당 나온다. 중지했을 때 반납되어 `None`으로 표시됐다. | https://aws.amazon.com/vpc/pricing/ |
 
-- 결제 화면에서 확인한 금액 또는 크레딧: [값과 확인 날짜]
+### 사용 시간으로 계산한 비용
+
+| 구간 (UTC) | 시간 |
+| --- | --- |
+| 생성(19:01:59) ~ 중지(21:17:11) | 2시간 15분 12초 |
+| 다시 시작(21:21:59) ~ 종료(21:27:18) | 5분 19초 |
+| 합계 | 약 2.34시간 |
+
+- 서버와 공인 IPv4: (0.013 + 0.005) × 2.34 = 약 0.042달러
+- 처음 만든 인스턴스도 1시간 남짓 켜 두었으므로, 두 대를 합치면 약 0.07달러 이하로 계산된다. 볼륨 요금은 별도이며 1센트 미만이다.
+
+- 결제 화면에서 확인한 금액 또는 크레딧: [직접 작성: 값과 확인 날짜]
