@@ -143,6 +143,53 @@ C:\Users\사용자ID\.ssh\mission3-1-key.pem 소속\사용자ID:(R)
 ### SSH 접속 후 명령어 실행
 
 ```console
+## SSH 접속 확인
+
+키 파일의 권한을 나만 읽을 수 있게 제한한 뒤, 내 컴퓨터의 PowerShell에서 접속했다.
+
+```
+PS C:\Users\사용자명> ssh -i $HOME\.ssh\mission3-1-key.pem ubuntu@공인IP
+```
+
+서버 안에서 실행한 결과:
+
+```
+ubuntu@ip-172-31-...:~$ whoami
+ubuntu
+ubuntu@ip-172-31-...:~$ hostname
+ip-172-31-...
+ubuntu@ip-172-31-...:~$ python3 --version
+Python 3...
+
+
+PS C:\Users\사용자명> ssh -i $HOME\.ssh\mission3-1-key.pem ubuntu@공인IP
+Welcome to Ubuntu 26.04.1 LTS (GNU/Linux 7.0.0-1021-aws x86_64)
+
+ * Documentation:  https://docs.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Tue Dec 29 19:27:41 UTC 2026
+
+  System load:  0.0               Temperature:           -273.1 C
+  Usage of /:   30.2% of 6.61GB   Processes:             117
+  Memory usage: 25%               Users logged in:       0
+  Swap usage:   0%                IPv4 address for ens5: 172.31.36.84(서버의 사설IP)
+
+
+Expanded Security Maintenance for Applications is not enabled.
+
+0 updates can be applied immediately.
+
+Enable ESM Apps to receive additional future security updates.
+See https://ubuntu.com/esm or run: sudo pro status
+
+
+Last login: Tue Dec 29 19:13:36 2026 from xxx.xx.xxx.xxx(내 컴퓨터의 공인 IP와 사용자 이름은 개인정보 보호를 위해 가렸다.)
+```
+
+- 접속 계정: ubuntu (Ubuntu 이미지의 기본 계정)
+- 확인한 것: `whoami`가 `ubuntu`이고 `hostname`이 서버 이름이므로, 내 컴퓨터가 아닌 서버에서 실행되었다.
 [ssh 명령, whoami, hostname, cat /etc/os-release 등의 출력 원문 붙여넣기]
 ```
 
